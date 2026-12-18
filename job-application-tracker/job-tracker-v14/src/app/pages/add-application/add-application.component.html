@@ -1,0 +1,78 @@
+<div class="page-container narrow">
+  <div class="card">
+    <div class="head-row">
+      <h2>Add New Job Application</h2>
+      <div class="steps">
+        <span [class.on]="step === 1">1</span>
+        <span [class.on]="step === 2">2</span>
+        <span [class.on]="step === 3">3</span>
+      </div>
+    </div>
+
+    <div *ngIf="step === 1">
+      <h3>1. Search Job Type / Title</h3>
+      <input class="input" [(ngModel)]="jobQuery" placeholder="Type any role (e.g. Backend Java Developer)..." (keyup.enter)="goStep2()">
+      <div class="actions">
+        <a routerLink="/applications" class="btn btn-outline">Cancel</a>
+        <button class="btn btn-primary" [disabled]="!jobQuery.trim()" (click)="goStep2()">Show Matching Companies</button>
+      </div>
+    </div>
+
+    <div *ngIf="step === 2">
+      <h3>2. Available Companies</h3>
+      <p class="muted">{{ selectedRole }}</p>
+
+      <div class="comp-row" *ngFor="let m of matches">
+        <div>
+          <strong>{{ m.company }}</strong>
+          <div class="muted">{{ m.title }} • {{ m.location }} • {{ m.salary }}</div>
+        </div>
+        <button class="btn btn-primary" (click)="pickCompany(m.company, m.title)">Select</button>
+      </div>
+
+      <p class="muted" *ngIf="matches.length === 0">No exact listing found. Enter a custom company below:</p>
+
+      <div class="custom-box">
+        <label class="lbl">Custom company name</label>
+        <div class="inline">
+          <input class="input" [(ngModel)]="customCompany" placeholder="Valeo, Orange, Stripe...">
+          <button class="btn btn-outline" [disabled]="!customCompany.trim()" (click)="pickCustomCompany()">Select</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-outline" (click)="step = 1">Back</button>
+      </div>
+    </div>
+
+    <div *ngIf="step === 3">
+      <h3>3. Confirm & Save Application</h3>
+
+      <div class="summary">
+        <div><span class="muted">Job Title</span><div class="bold">{{ selectedRole }}</div></div>
+        <div><span class="muted">Company</span><div class="bold">{{ selectedCompany }}</div></div>
+        <div><span class="muted">Status</span><div><span class="badge badge-applied">APPLIED</span></div></div>
+      </div>
+
+      <label class="lbl">Date Applied</label>
+      <input type="date" class="input" [(ngModel)]="dateApplied">
+
+      <label class="lbl">Upload CV / Resume (PDF or DOC)</label>
+      <input type="file" class="input" accept=".pdf,.doc,.docx" (change)="onFileSelected($event)">
+      <div class="muted" *ngIf="cvFileName">📎 {{ cvFileName }}</div>
+
+      <label class="lbl">Notes / Job Link</label>
+      <textarea rows="3" class="textarea" [(ngModel)]="notes" placeholder="Applied via careers page..."></textarea>
+
+      <div class="err" *ngIf="error">{{ error }}</div>
+
+      <div class="actions">
+        <button class="btn btn-outline" (click)="step = 2">Back</button>
+        <a routerLink="/applications" class="btn btn-outline">Cancel</a>
+        <button class="btn btn-primary" [disabled]="saving" (click)="save()">
+          {{ saving ? 'Saving...' : 'Save Application' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

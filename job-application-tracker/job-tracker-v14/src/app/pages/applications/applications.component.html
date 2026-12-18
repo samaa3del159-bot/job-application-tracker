@@ -1,0 +1,62 @@
+<div class="page-container">
+  <div class="kpi-grid">
+    <div class="card kpi"><span class="muted">Applied</span><strong>{{ countBy('APPLIED') }}</strong></div>
+    <div class="card kpi"><span class="muted">Interviews</span><strong class="warn">{{ countBy('INTERVIEW') }}</strong></div>
+    <div class="card kpi"><span class="muted">Offers</span><strong class="ok">{{ countBy('OFFER') }}</strong></div>
+    <div class="card kpi"><span class="muted">Rejected</span><strong class="bad">{{ countBy('REJECTED') }}</strong></div>
+  </div>
+
+  <div class="card">
+    <div class="head-row">
+      <div>
+        <h2>All Applications</h2>
+        <span class="muted">Total: {{ totalElements }}</span>
+      </div>
+      <div class="tools">
+        <input class="input w-s" [(ngModel)]="search" placeholder="Search company or job...">
+        <select class="select w-sel" [(ngModel)]="statusFilter">
+          <option value="ALL">Status: All</option>
+          <option value="APPLIED">APPLIED</option>
+          <option value="INTERVIEW">INTERVIEW</option>
+          <option value="OFFER">OFFER</option>
+          <option value="REJECTED">REJECTED</option>
+        </select>
+        <a routerLink="/add-application" class="btn btn-primary">+ Add Application</a>
+      </div>
+    </div>
+
+    <div class="err" *ngIf="error">{{ error }}</div>
+
+    <div class="table-wrap" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Status</th>
+            <th>Notes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let app of filtered">
+            <td class="bold">{{ app.companyName }}</td>
+            <td>{{ app.jobTitle }}</td>
+            <td><span [class]="badge(app.status)">{{ app.status }}</span></td>
+            <td class="muted">{{ app.notes || '—' }}</td>
+            <td><button class="btn btn-danger sm" (click)="remove(app.id)">Delete</button></td>
+          </tr>
+          <tr *ngIf="filtered.length === 0">
+            <td colspan="5" class="empty">No applications found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pager" *ngIf="totalPages > 1">
+      <button class="btn btn-outline" [disabled]="pageNumber === 0" (click)="prev()">Previous</button>
+      <span class="muted">{{ pageNumber + 1 }} / {{ totalPages }}</span>
+      <button class="btn btn-outline" [disabled]="pageNumber + 1 >= totalPages" (click)="next()">Next</button>
+    </div>
+  </div>
+</div>

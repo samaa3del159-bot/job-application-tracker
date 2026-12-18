@@ -1,0 +1,42 @@
+<div class="auth-wrap">
+  <div class="lang-btn">
+    <button type="button" class="btn btn-outline" (click)="i18n.setLang(i18n.lang === 'en' ? 'ar' : 'en')">
+      {{ i18n.lang === 'en' ? 'العربية' : 'English' }}
+    </button>
+  </div>
+
+  <div class="card auth-card">
+    <div class="logo-row">
+      <span class="logo-badge">JT</span>
+      <h2>{{ i18n.t('brand') }}</h2>
+    </div>
+    <p class="muted center">
+      {{ mode === 'login' ? 'Welcome back! Please enter your details.' : 'Create a new account to start tracking applications.' }}
+    </p>
+
+    <div class="tabs">
+      <button type="button" [class.active]="mode === 'login'" (click)="switchMode('login')">Sign In</button>
+      <button type="button" [class.active]="mode === 'register'" (click)="switchMode('register')">Create Account</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <label class="lbl">Username</label>
+      <input class="input" name="username" [(ngModel)]="username" placeholder="Enter your username" autocomplete="off" required>
+
+      <label class="lbl">Password</label>
+      <input class="input" name="password" type="password" [(ngModel)]="password" placeholder="Enter your password" autocomplete="new-password" required>
+
+      <div *ngIf="mode === 'register'">
+        <label class="lbl">Confirm Password</label>
+        <input class="input" name="confirmPassword" type="password" [(ngModel)]="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" required>
+      </div>
+
+      <div class="err" *ngIf="error">{{ error }}</div>
+      <div class="ok" *ngIf="success">{{ success }}</div>
+
+      <button class="btn btn-primary full" type="submit" [disabled]="loading">
+        {{ loading ? 'Please wait...' : (mode === 'login' ? 'Sign In' : 'Create Account') }}
+      </button>
+    </form>
+  </div>
+</div>

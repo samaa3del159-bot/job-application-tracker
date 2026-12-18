@@ -1,0 +1,30 @@
+<header class="topbar" *ngIf="showNav">
+  <div class="topbar-inner">
+    <a routerLink="/applications" class="brand">
+      <span class="brand-icon">JT</span>
+      <span>{{ i18n.t('brand') }}</span>
+    </a>
+
+    <nav class="center-nav">
+      <a routerLink="/applications" routerLinkActive="active">{{ i18n.t('nav_apps') }}</a>
+      <a routerLink="/browse-jobs" routerLinkActive="active">{{ i18n.t('nav_browse') }}</a>
+      <a routerLink="/companies" routerLinkActive="active">{{ i18n.t('nav_companies') }}</a>
+      <a routerLink="/add-application" routerLinkActive="active">{{ i18n.t('nav_add') }}</a>
+    </nav>
+
+    <div class="right-actions">
+      <button type="button" class="avatar-btn" [title]="i18n.t('nav_profile')" (click)="goTo('/profile')">SA</button>
+      <div class="menu-anchor">
+        <button type="button" class="gear-btn" [title]="i18n.t('nav_settings')" (click)="toggleMenu($event)">⚙</button>
+        <div class="dropdown" *ngIf="menuOpen" (click)="$event.stopPropagation()">
+          <button type="button" (click)="goTo('/profile')">{{ i18n.t('nav_profile') }}</button>
+          <button type="button" (click)="goTo('/settings')">{{ i18n.t('nav_settings') }}</button>
+          <div class="divider"></div>
+          <button type="button" class="danger-item" (click)="logout()">{{ i18n.t('nav_logout') }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<router-outlet></router-outlet>

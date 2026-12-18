@@ -1,0 +1,16 @@
+.topbar { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.topbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+.brand-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+.center-nav { display: flex; gap: 6px; background: #f3f4f6; padding: 4px; border-radius: 12px; flex-wrap: wrap; }
+.center-nav a { padding: 7px 14px; border-radius: 9px; color: #4b5563; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+.center-nav a.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+.right-actions { display: flex; align-items: center; gap: 10px; }
+.avatar-btn { width: 36px; height: 36px; border-radius: 999px; border: none; background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; }
+.menu-anchor { position: relative; }
+.gear-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 17px; cursor: pointer; }
+.dropdown { position: absolute; top: 44px; inset-inline-end: 0; min-width: 165px; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); padding: 6px; display: flex; flex-direction: column; }
+.dropdown button { text-align: start; padding: 9px 12px; border: none; background: transparent; border-radius: 8px; cursor: pointer; font-size: 13.5px; }
+.dropdown button:hover { background: #f3f4f6; }
+.danger-item { color: var(--danger); }
+.divider { height: 1px; background: var(--border); margin: 4px 0; }

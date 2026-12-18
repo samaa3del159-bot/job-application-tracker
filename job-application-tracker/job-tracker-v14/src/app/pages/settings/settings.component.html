@@ -1,0 +1,63 @@
+<div class="page-container narrow">
+  <div class="card">
+    <div class="head-row">
+      <div>
+        <h2>{{ i18n.t('settings_title') }}</h2>
+        <span class="muted">{{ i18n.t('settings_sub') }}</span>
+      </div>
+      <span class="badge badge-offer" *ngIf="saved">{{ i18n.t('saved') }}</span>
+    </div>
+
+    <div class="row">
+      <div>
+        <strong>{{ i18n.t('lang_label') }}</strong>
+        <div class="muted">{{ i18n.t('lang_desc') }}</div>
+      </div>
+      <div class="btns">
+        <button class="btn" [ngClass]="i18n.lang === 'en' ? 'btn-primary' : 'btn-outline'" (click)="setLang('en')">English</button>
+        <button class="btn" [ngClass]="i18n.lang === 'ar' ? 'btn-primary' : 'btn-outline'" (click)="setLang('ar')">العربية</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <strong>{{ i18n.t('theme_label') }}</strong>
+        <div class="muted">{{ i18n.t('theme_desc') }}</div>
+      </div>
+      <div class="btns">
+        <button class="btn" [ngClass]="theme === 'white' ? 'btn-primary' : 'btn-outline'" (click)="setTheme('white')">{{ i18n.t('theme_white') }}</button>
+        <button class="btn" [ngClass]="theme === 'slate' ? 'btn-primary' : 'btn-outline'" (click)="setTheme('slate')">{{ i18n.t('theme_slate') }}</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <strong>{{ i18n.t('rows_label') }}</strong>
+        <div class="muted">{{ i18n.t('rows_desc') }}</div>
+      </div>
+      <select class="select w-sm" [(ngModel)]="pageSize" (change)="savePrefs()">
+        <option [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="20">20</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <strong>{{ i18n.t('notif_email') }}</strong>
+      <input type="checkbox" class="toggle" [(ngModel)]="emailAlerts" (change)="savePrefs()">
+    </div>
+
+    <div class="row">
+      <strong>{{ i18n.t('notif_interview') }}</strong>
+      <input type="checkbox" class="toggle" [(ngModel)]="interviewReminders" (change)="savePrefs()">
+    </div>
+
+    <div class="row">
+      <strong>{{ i18n.t('data_label') }}</strong>
+      <div class="btns">
+        <button class="btn btn-outline" (click)="exportJson()">{{ i18n.t('export_json') }}</button>
+        <button class="btn btn-danger" (click)="resetPrefs()">{{ i18n.t('reset_btn') }}</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<div class="page-container">
+  <!-- Companies Directory (2 per row) -->
+  <div class="head-row" *ngIf="!selected">
+    <div>
+      <h2>{{ i18n.t('companies_title') }}</h2>
+      <span class="muted">{{ i18n.t('companies_sub') }}</span>
+    </div>
+    <input class="input w-s" [(ngModel)]="search" [placeholder]="i18n.t('search_company')">
+  </div>
+
+  <div class="grid-2" *ngIf="!selected">
+    <div class="card comp-card" *ngFor="let c of filtered">
+      <div class="comp-head">
+        <div class="comp-logo" [style.background]="c.color">{{ c.letter }}</div>
+        <div>
+          <h3>{{ c.name }}</h3>
+          <div class="muted">{{ c.industry }} • {{ c.city }}</div>
+        </div>
+      </div>
+      <p class="muted desc">{{ c.description }}</p>
+      <div class="meta-strip">
+        <span>{{ c.size }}</span>
+        <span>{{ c.workMode }}</span>
+      </div>
+      <div class="foot">
+        <span class="badge badge-applied">{{ c.jobs.length }} {{ i18n.t('open_jobs') }}</span>
+        <button class="btn btn-primary" (click)="selected = c">{{ i18n.t('view_details') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Company Details View -->
+  <div class="card detail-card" *ngIf="selected">
+    <div class="head-row">
+      <div class="comp-head">
+        <div class="comp-logo lg" [style.background]="selected.color">{{ selected.letter }}</div>
+        <div>
+          <h2>{{ selected.name }}</h2>
+          <span class="muted">{{ selected.industry }} • {{ selected.city }}</span>
+        </div>
+      </div>
+      <button class="btn btn-outline" (click)="selected = null">{{ i18n.t('back') }}</button>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box"><span class="muted">Company Size</span><strong>{{ selected.size }}</strong></div>
+      <div class="info-box"><span class="muted">Founded</span><strong>{{ selected.founded }}</strong></div>
+      <div class="info-box"><span class="muted">Work Mode</span><strong>{{ selected.workMode }}</strong></div>
+      <div class="info-box"><span class="muted">Location</span><strong>{{ selected.city }}</strong></div>
+    </div>
+
+    <div class="section">
+      <h3>About {{ selected.name }}</h3>
+      <p class="desc">{{ selected.description }}</p>
+      <div class="links-row">
+        <a [href]="selected.website" target="_blank">{{ selected.website }}</a>
+        <span class="muted">• {{ selected.email }}</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Benefits & Perks</h3>
+      <div class="tags">
+        <span class="tag" *ngFor="let b of selected.benefits">{{ b }}</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>{{ i18n.t('open_jobs') }} ({{ selected.jobs.length }})</h3>
+      <div class="job-detail-row" *ngFor="let j of selected.jobs">
+        <div>
+          <strong class="job-title">{{ j.title }}</strong>
+          <div class="muted">{{ j.location }} • {{ j.mode }} • {{ j.type }} • <strong>{{ j.salary }}</strong></div>
+        </div>
+        <button class="btn btn-primary" (click)="apply()">{{ i18n.t('apply_now') }}</button>
+      </div>
+    </div>
+  </div>
+</div>

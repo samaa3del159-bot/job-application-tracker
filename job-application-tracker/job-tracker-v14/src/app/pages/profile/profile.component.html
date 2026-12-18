@@ -1,0 +1,24 @@
+<div class="page-container narrow">
+  <div class="card">
+    <h2>My Profile</h2>
+    <div class="head">
+      <div class="avatar">SA</div>
+      <div>
+        <h3>Samaa Adel Ali</h3>
+        <div class="muted">&#64;{{ auth.getUsername() }} • ID: 2024030680</div>
+        <span class="badge badge-applied mt">ROLE_USER</span>
+      </div>
+    </div>
+
+    <div class="cv-box">
+      <strong>Default Resume / CV</strong>
+      <div class="cv-row">
+        <span class="muted">{{ cvName || 'No CV uploaded yet' }}</span>
+        <label class="btn btn-outline">
+          Upload CV
+          <input type="file" hidden accept=".pdf,.doc,.docx" (change)="onCvChange($event)">
+        </label>
+      </div>
+    </div>
+  </div>
+</div>

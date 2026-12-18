@@ -1,0 +1,8 @@
+.narrow { max-width: 780px; }
+.head-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+h2 { margin: 0 0 4px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.row:last-child { border-bottom: none; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.w-sm { width: 96px; }
+.toggle { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }

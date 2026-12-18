@@ -1,0 +1,35 @@
+<div class="page-container">
+  <div class="head-row">
+    <div>
+      <h2>Browse Open Jobs</h2>
+      <span class="muted">{{ filteredJobs.length }} open positions</span>
+    </div>
+    <div class="tools">
+      <input class="input w-s" [(ngModel)]="search" placeholder="Search job or company...">
+      <select class="select w-m" [(ngModel)]="mode">
+        <option value="ALL">All Modes</option>
+        <option value="Remote">Remote</option>
+        <option value="Hybrid">Hybrid</option>
+        <option value="On-site">On-site</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card job-card" *ngFor="let job of filteredJobs">
+      <div class="top">
+        <strong>{{ job.company }}</strong>
+        <span class="badge badge-applied">{{ job.mode }}</span>
+      </div>
+      <h3>{{ job.title }}</h3>
+      <p class="muted">{{ job.summary }}</p>
+      <div class="tags">
+        <span class="tag" *ngFor="let t of job.tags">{{ t }}</span>
+      </div>
+      <div class="foot">
+        <span class="muted">{{ job.location }} • {{ job.salary }}</span>
+        <button class="btn btn-primary" (click)="apply()">Apply Now</button>
+      </div>
+    </div>
+  </div>
+</div>
